@@ -798,6 +798,7 @@
       }
     </style>
   </head>
+
   <body>
     <div id="load" class="big" aria-hidden="true"></div>
     <div id="dot"></div>
@@ -2093,11 +2094,96 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
             set(true);
           }
         };
-        addEventListener("click", start, true);
-        addEventListener("keydown", start, true);
         label();
         document.querySelector("nav").append(b);
       })();
     </script>
+    <style>
+.badge{align-self:flex-start;display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:7px 16px;border:1px solid #fbf3e455;border-radius:30px;background:#0d0a2caa;font-size:14px;font-weight:600}
+.badge i{width:9px;height:9px;border-radius:50%;background:#5dff9b;animation:beat 1.8s infinite}
+@keyframes beat{50%{box-shadow:0 0 0 8px #5dff9b22}}
+#case{margin:auto;width:min(620px,92vw);max-height:85svh;padding:32px;border:0;border-radius:28px;background:#fbf3e4;color:#0d0a2c}
+#case::backdrop{background:#0d0a2ccc;backdrop-filter:blur(8px)}
+#case h3{font-size:1.3rem;margin:20px 0 6px}
+#case .btn{margin:22px 8px 0 0;border-color:#0d0a2c66}
+@media(prefers-reduced-motion:reduce){.badge i{animation:none}}
+</style>
+<script>
+(() => {
+  /* EDIT */
+  const STATUS = 'Open to internships';
+  const HARD = '';     /* sabse mushkil hissa aur kaise solve kiya (English) */
+  const LEARNT = '';   /* kya seekha (English) */
+
+  const badge = document.createElement('p');
+  badge.className = 'badge';
+  badge.innerHTML = '<i></i>' + STATUS;
+  document.querySelector('.hero h1').before(badge);
+
+  const part = (title, text) => text ? `<h3>${title}</h3><p>${text}</p>` : '';
+  const box = document.createElement('dialog');
+  box.id = 'case';
+    box.innerHTML = '<h2 style="font-size:2.4rem;margin:0">NestMate</h2>' +
+    '<p style="margin-top:10px;font-weight:600">A flatmate matching web app made for India.</p>' +
+    part('The problem', 'Sharing a flat is about much more than splitting rent. Two people can agree on the budget and the location, and still struggle to live together because one sleeps early and the other stays up late, or they disagree about cleanliness, guests and shared expenses. These differences often show up only after moving in.') +
+    part('The idea', 'NestMate puts those everyday habits at the centre of the search. Instead of looking only for someone with a room or a budget, it helps people find a flatmate whose way of living fits their own.') +
+    part('What it matches on', 'Sleep schedule, cleanliness, comfort with guests and how money is handled, along with budget and lifestyle.') +
+    part('Who it is for', 'Students and working professionals in India who are moving to a new place and want to know more about a potential flatmate before sharing a home.') +
+    part('Built with', 'HTML, CSS and JavaScript for the interface, with Supabase for the backend.') +
+    part('Hardest part', HARD) +
+    part('What I learnt', LEARNT) +
+    `<a class="btn" href="${LIVE[0].homepage}" target="_blank" rel="noopener">Live demo</a><button class="btn" type="button">Close</button>`;
+  document.body.append(box);
+  box.querySelector('button').onclick = () => box.close();
+
+  const stackBox = document.getElementById('stack');
+  const addButton = () => {
+    const card = [...stackBox.querySelectorAll('.card')].find(c => c.querySelector('h3').textContent === 'NestMate');
+    if (!card || card.querySelector('.story')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn story';
+    b.textContent = 'Case study';
+    b.onclick = () => box.showModal();
+    card.lastElementChild.append(b);
+  };
+  new MutationObserver(addButton).observe(stackBox, { childList: true });
+  addButton();
+})();
+</script>
+<script>
+(() => {
+  /* Menu mein Experience aur Education */
+  const nav = document.querySelector('nav');
+  const addLink = (id, text, beforeId) => {
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = text;
+    a.onclick = e => {
+      e.preventDefault();
+      document.getElementById(id).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    };
+    nav.querySelector(`a[href="#${beforeId}"]`).before(a);
+  };
+  addLink('experience', 'Experience', 'skills');
+  addLink('education', 'Education', 'contact');
+
+  addEventListener('scroll', () => {
+    let cur = '';
+    ['about', 'journey', 'experience', 'skills', 'featured', 'education', 'contact'].forEach(id => {
+      if (document.getElementById(id).getBoundingClientRect().top < innerHeight / 2) cur = id;
+    });
+    nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + cur));
+  }, { passive: true });
+
+  /* About: word-by-word effect wapas */
+  if (window.gsap && !calm) {
+    const say = document.getElementById('say');
+    say.innerHTML = say.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+    gsap.from(say.children, { opacity: .12, stagger: .1,
+      scrollTrigger: { trigger: say, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  }
+})();
+</script>
   </body>
 </html>
