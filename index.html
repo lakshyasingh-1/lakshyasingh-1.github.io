@@ -11,14 +11,10 @@
       content="Portfolio of Lakshya Pratap Singh, a B.Tech CSE student and frontend developer working with C++, JavaScript, HTML, CSS and DSA."
     />
     <!-- Replace with your real deployed URL -->
-    <link rel="canonical" href="https://lakshyapratapsingh.dev/" />
+    <link rel="canonical" href="https://lakshyasingh-1.github.io/" />
     <meta
       property="og:title"
       content="Lakshya Pratap Singh | Frontend Developer"
-    />
-    <meta
-      property="og:image"
-      content="https://lakshyapratapsingh.dev/IMG_4722.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
@@ -37,6 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%236f8233' d='M8 100V84h84v16z'/><path fill='%231b1b20' d='M30 84h40L60 94 50 86 40 94z'/><path fill='%23c4845a' d='M18 20h64v64H18z'/><path fill='%231b1311' d='M14 14h12V6h20V2h28v8h12v24h-8V26H22v18h-8z'/><path fill='%231b1311' d='M27 36h18v5H27zM55 36h18v5H55zM34 49h6v10h-6zM60 49h6v10h-6z'/><path fill='none' stroke='%238b95b5' stroke-width='4' d='M25 44h22v20H25zM53 44h22v20H53zM47 51h6'/><path fill='none' stroke='%237a3b32' stroke-width='4' d='M38 71l5 4h14l5-4'/><path fill='%23e0b040' d='M82 56h5v12h-5z'/></svg>" />
     <style>
       body {
         -webkit-user-select: none;
@@ -796,6 +793,22 @@
         line-height: 1.15;
         cursor: pointer;
       }
+    #menu{display:none}
+      @media (min-width:801px){#experience,#skills,#projects,#education{padding-right:max(6vw,250px)}}
+      @media (max-width:1100px){nav{gap:8px;padding:10px 14px}}
+      @media (max-width:800px){
+        nav{width:calc(100vw - 24px);max-width:420px;overflow:visible;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0;padding:6px 12px;border-radius:24px;background:#0d0a2cf2}
+        #menu{display:block;background:none;border:0;color:inherit;font:600 15px "Instrument Sans",sans-serif;padding:8px;cursor:pointer}
+        nav a{display:none}
+        nav.open{max-height:calc(100svh - 32px);overflow-y:auto}
+        nav.open a{display:block;order:2;flex-basis:100%;padding:10px 12px;font-size:16px}
+        .stack.live{height:calc(100svh - 190px)}
+        .card{padding:16px;gap:8px}
+        .card>p{flex:none;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+        .card .btn{padding:7px 14px;font-size:13px;margin:4px 6px 0 0}
+        .shot{min-height:0}
+        h2{overflow-wrap:anywhere}
+      }
     </style>
   </head>
 
@@ -805,9 +818,14 @@
     <div id="bar"></div>
     <canvas id="bg" aria-hidden="true"></canvas>
     <nav>
-      <a href="#about">About</a><a href="#journey">Journey</a
-      ><a href="#skills">Skills</a><a href="#featured">Work</a
-      ><a href="#contact">Contact</a>
+      <button id="menu" type="button" aria-expanded="false">☰ Menu</button>
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#featured">Work</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </nav>
 
     <section class="hero">
@@ -817,6 +835,7 @@
         role="img"
         aria-label="3D block-style character of Lakshya"
       ></div>
+      <p class="badge"><i></i>Open to internships</p>
       <h1 aria-label="Lakshya Pratap Singh">
         <span class="line"><span>Lakshya</span></span
         ><span class="line"><span>Pratap</span></span
@@ -984,12 +1003,99 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
+      /* Resume content */
+      (() => {
+        const q = (s) => document.querySelector(s);
+        const row = (title, meta, text) =>
+          `<article class="work"><h3>${title}</h3><div>${meta}</div><p>${text}</p></article>`;
+        const section = (id, title, html, before) => {
+          const s = document.createElement("section");
+          s.id = id;
+          s.innerHTML = `<h2>${title}</h2>${html}`;
+          q(before).before(s);
+        };
+
+        q(".row p").textContent =
+          "Computer Science undergraduate and aspiring full-stack developer, building responsive web applications with Java, JavaScript and modern frontend tools.";
+        q("#say").textContent =
+          "I am a Computer Science undergraduate who loves problem solving and building user-focused software, from responsive frontends to Spring Boot and MySQL backends.";
+
+        q(".kit").innerHTML = [
+          ["Languages", "C, C++, Java, JavaScript, Python, SQL"],
+          ["Frontend", "HTML5, CSS3, Tailwind CSS, Bootstrap"],
+          ["Backend", "Java, Spring Boot, Spring Data JPA"],
+          ["Databases", "MySQL, Supabase, DBMS"],
+          ["Core concepts", "DSA, OOP, Problem Solving"],
+          [
+            "Tools",
+            "Git, GitHub, VS Code, Excel, Google Sheets, Data Visualization",
+          ],
+        ]
+          .map(
+            ([h, list]) =>
+              `<div class="skill"><h3>${h}</h3><p>${list
+                .split(", ")
+                .map((x) => `<span>${x}</span>`)
+                .join("")}</p></div>`,
+          )
+          .join("");
+
+        section(
+          "experience",
+          "Experience",
+          row(
+            "Frontend Developer Intern",
+            "May 2026 – Present",
+            "PW LeapX, India. Developing responsive interfaces with HTML, CSS, JavaScript, Tailwind CSS and Bootstrap. Built gym and e-commerce websites.",
+          ) +
+            row(
+              "Frontend Development Intern",
+              "Dec 2025 – Mar 2026",
+              "Techdock Labs, Lucknow. Improved web interfaces with HTML, CSS and JavaScript, and used debugging techniques to resolve issues.",
+            ),
+          "#skills",
+        );
+
+        section(
+          "education",
+          "Education and wins",
+          row(
+            "B.Tech, Computer Science",
+            "2025 – Present",
+            "PW Institute of Innovation, Lucknow. CGPA: 8.15 (Semester 1), 9.20 (Semester 2).",
+          ) +
+            row(
+              "Innovation Carnival 2026",
+              "Winner",
+              "Recognised for an innovative project-based solution.",
+            ) +
+            row(
+              "Tech Club, PWIOI",
+              "Core member",
+              "Helping organise technical events, coding activities and workshops.",
+            ) +
+            row(
+              "RIFT Hackathon",
+              "Money Muling Detection",
+              "Collaborated on a prototype that flags suspicious financial activity using transaction patterns and rules.",
+            ) +
+            row(
+              "LeetCode and GitHub",
+              "Practice",
+              "Kept a problem-solving streak of about two months and contributed to collaborative repositories.",
+            ),
+          "#contact",
+        );
+
+      })();
+    </script>
+    <script>
       const $ = (id) => document.getElementById(id),
         all = (s) => [...document.querySelectorAll(s)];
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
         fine = matchMedia("(pointer: fine)").matches;
       $("tape").textContent =
-        "C++ ✦ JavaScript ✦ HTML ✦ CSS ✦ DSA ✦ SQL ✦ ".repeat(8);
+        "C++ ✦ JavaScript ✦ HTML ✦ CSS ✦ DSA ✦ SQL ✦ Python + ".repeat(8);
 
       /* Liquid aurora background (WebGL) */
       const cv = $("bg"),
@@ -1062,14 +1168,6 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
         t[1] = 1 - e.clientY / innerHeight;
       });
 
-      all(".skill p").forEach(
-        (p) =>
-          (p.innerHTML = p.textContent
-            .split(", ")
-            .map((x) => `<span>${x}</span>`)
-            .join("")),
-      );
-
       /* Motion: page stays fully readable if GSAP does not load */
       if (window.gsap && !calm) {
         gsap.registerPlugin(ScrollTrigger);
@@ -1139,29 +1237,10 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
               onComplete: () =>
                 all(".line").forEach((l) => (l.style.overflow = "visible")),
             },
-            "-=.3",
-          )
-          .from(
-            ".photo",
-            {
-              clipPath: "inset(100% 0 0 0)",
-              scale: 1.3,
-              duration: 1.2,
-              ease: "expo.out",
-            },
-            "<",
+             "-=.3",
           );
         if (window !== window.parent)
           intro.progress(1); /* no intro inside a preview */
-        gsap.to(".photo", {
-          yPercent: 30,
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
         $("say").innerHTML = $("say")
           .textContent.split(" ")
           .map((w) => `<span>${w}</span>`)
@@ -1325,14 +1404,12 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
           .join("");
         const fit = new ResizeObserver((list) =>
           list.forEach(({ target: b, contentRect: r }) => {
-            const w = r.width < 500 ? 420 : 1280,
-              z = r.width / w,
+            const phone = innerWidth < 801,
+              z = r.width / 1280,
               f = b.firstElementChild;
-            Object.assign(f.style, {
-              width: w + "px",
-              height: r.height / z + "px",
-              transform: `scale(${z})`,
-            });
+            Object.assign(f.style, phone
+              ? { width: "100%", height: "100%", transform: "none" }
+              : { width: "1280px", height: r.height / z + "px", transform: `scale(${z})` });
           }),
         );
         all(".shot").forEach((b) => fit.observe(b));
@@ -1387,28 +1464,24 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
             scrollY / Math.max(1, document.body.scrollHeight - innerHeight) +
             " 1";
           let cur = "";
-          ["about", "journey", "skills", "featured", "contact"].forEach(
-            (id) => {
-              const el = $(id);
-              if (el && el.getBoundingClientRect().top < innerHeight / 2)
-                cur = id;
-            },
-          );
-          all("nav a").forEach((a) =>
-            a.classList.toggle("on", a.hash === "#" + cur),
-          );
+          ["about", "journey", "experience", "skills", "featured", "projects", "education", "contact"].forEach((id) => {
+            if ($(id).getBoundingClientRect().top < innerHeight / 2) cur = id === "projects" ? "featured" : id;
+          });
+          all("nav a").forEach((a) => a.classList.toggle("on", a.hash === "#" + cur));
         },
         { passive: true },
       );
-      if (window.gsap && fine && !calm)
-        addEventListener("pointermove", (e) =>
-          gsap.to(".photo", {
-            transformPerspective: 800,
-            rotationY: (e.clientX / innerWidth - 0.5) * 18,
-            rotationX: (0.5 - e.clientY / innerHeight) * 12,
-            duration: 0.4,
-          }),
-        );
+      const nav = document.querySelector("nav");
+      const setMenu = (open) => {
+        nav.classList.toggle("open", open);
+        $("menu").textContent = open ? "✕ Close" : "☰ Menu";
+        $("menu").setAttribute("aria-expanded", open);
+      };
+      $("menu").onclick = () => setMenu(!nav.classList.contains("open"));
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("nav a") || !nav.contains(e.target)) setMenu(false);
+      });
+      addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
       addEventListener(
         "load",
         () => window.ScrollTrigger && ScrollTrigger.refresh(),
@@ -1639,7 +1712,7 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
         addEventListener("click", (e) => {
           if (e.target.closest("a,button,input,textarea")) return;
           const h = pick(e);
-          if (!h) return;
+          if (!h || shown < 0.5) return;
           let o = h.object;
           while (o.parent !== me && o.parent !== head) o = o.parent;
           const part =
@@ -1668,6 +1741,7 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
           top0 = { x, y, w: home.offsetWidth, h: home.offsetHeight };
         };
         measure();
+        new ResizeObserver(measure).observe(home.parentElement);
         addEventListener("resize", measure);
         addEventListener("load", measure);
         setTimeout(measure, 2500);
@@ -1676,10 +1750,10 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
           const t = Math.min(1, scrollY / (innerHeight * 0.75)),
             k = t * t * (3 - 2 * t),
             small = innerWidth < 801;
-          const w = small ? 92 : Math.min(220, innerHeight * 0.28),
+          const w = small ? 74 : Math.min(170, innerHeight * 0.23),
             h = w / 0.75,
             lerp = (a, b) => a + (b - a) * k;
-          shown += (1 - shown) * 0.04;
+          shown += (1 - shown) * 0.1;
           Object.assign(cv.style, {
             left: lerp(top0.x, innerWidth - w - 6) + "px",
             top: lerp(top0.y, innerHeight - h - 4) + "px",
@@ -1692,8 +1766,7 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
               age < 1.2 ? Math.exp(-3.5 * age) * Math.sin(11 * age) * 1.55 : 0,
             part = p ? hit.part : null,
             side = p ? hit.side : 0;
-          const now = performance.now(),
-            on = !!ptr && !!pick(ptr);
+          const now = performance.now();
           const tickle = !p && now < laughUntil;
           const s = calm && !p && !tickle ? 0 : ms / 1000,
             prog =
@@ -1887,90 +1960,8 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
       };
     </script>
     <script>
-      /* Resume data. Load after the main script in index.html. */
+      /* Project list additions */
       (() => {
-        const q = (s) => document.querySelector(s);
-        const row = (title, meta, text) =>
-          `<article class="work"><h3>${title}</h3><div>${meta}</div><p>${text}</p></article>`;
-        const section = (id, title, html, before) => {
-          const s = document.createElement("section");
-          s.id = id;
-          s.innerHTML = `<h2>${title}</h2>${html}`;
-          q(before).before(s);
-        };
-
-        q(".row p").textContent =
-          "Computer Science undergraduate and aspiring full-stack developer, building responsive web applications with Java, JavaScript and modern frontend tools.";
-        q("#say").textContent =
-          "I am a Computer Science undergraduate who loves problem solving and building user-focused software, from responsive frontends to Spring Boot and MySQL backends.";
-
-        q(".kit").innerHTML = [
-          ["Languages", "C, C++, Java, JavaScript, Python, SQL"],
-          ["Frontend", "HTML5, CSS3, Tailwind CSS, Bootstrap"],
-          ["Backend", "Java, Spring Boot, Spring Data JPA"],
-          ["Databases", "MySQL, Supabase, DBMS"],
-          ["Core concepts", "DSA, OOP, Problem Solving"],
-          [
-            "Tools",
-            "Git, GitHub, VS Code, Excel, Google Sheets, Data Visualization",
-          ],
-        ]
-          .map(
-            ([h, list]) =>
-              `<div class="skill"><h3>${h}</h3><p>${list
-                .split(", ")
-                .map((x) => `<span>${x}</span>`)
-                .join("")}</p></div>`,
-          )
-          .join("");
-
-        section(
-          "experience",
-          "Experience",
-          row(
-            "Frontend Developer Intern",
-            "May 2026 – Present",
-            "PW LeapX, India. Developing responsive interfaces with HTML, CSS, JavaScript, Tailwind CSS and Bootstrap. Built gym and e-commerce websites.",
-          ) +
-            row(
-              "Frontend Development Intern",
-              "Dec 2025 – Mar 2026",
-              "Techdock Labs, Lucknow. Improved web interfaces with HTML, CSS and JavaScript, and used debugging techniques to resolve issues.",
-            ),
-          "#skills",
-        );
-
-        section(
-          "education",
-          "Education and wins",
-          row(
-            "B.Tech, Computer Science",
-            "2025 – Present",
-            "PW Institute of Innovation, Lucknow. CGPA: 8.15 (Semester 1), 9.20 (Semester 2).",
-          ) +
-            row(
-              "Innovation Carnival 2026",
-              "Winner",
-              "Recognised for an innovative project-based solution.",
-            ) +
-            row(
-              "Tech Club, PWIOI",
-              "Core member",
-              "Helping organise technical events, coding activities and workshops.",
-            ) +
-            row(
-              "RIFT Hackathon",
-              "Money Muling Detection",
-              "Collaborated on a prototype that flags suspicious financial activity using transaction patterns and rules.",
-            ) +
-            row(
-              "LeetCode and GitHub",
-              "Practice",
-              "Kept a problem-solving streak of about two months and contributed to collaborative repositories.",
-            ),
-          "#contact",
-        );
-
         /* Top projects */
         LIVE[0].description =
           "Flatmate finder based on lifestyle, budget and daily habits. HTML, CSS, JavaScript, Supabase.";
@@ -2087,13 +2078,6 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
           chosen = true;
           set(!on);
         };
-        /* browsers allow sound only after the first click or key press */
-        const start = (e) => {
-          if (!chosen && !b.contains(e.target)) {
-            chosen = true;
-            set(true);
-          }
-        };
         label();
         document.querySelector("nav").append(b);
       })();
@@ -2114,11 +2098,6 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
   const STATUS = 'Open to internships';
   const HARD = '';     /* sabse mushkil hissa aur kaise solve kiya (English) */
   const LEARNT = '';   /* kya seekha (English) */
-
-  const badge = document.createElement('p');
-  badge.className = 'badge';
-  badge.innerHTML = '<i></i>' + STATUS;
-  document.querySelector('.hero h1').before(badge);
 
   const part = (title, text) => text ? `<h3>${title}</h3><p>${text}</p>` : '';
   const box = document.createElement('dialog');
@@ -2151,39 +2130,142 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
   addButton();
 })();
 </script>
+
+  <!-- ===== Talking character: greeting, festival wish, project explainer ===== -->
+<style>
+#cloud{position:fixed;z-index:12;width:max-content;max-width:230px;padding:11px 15px;border:1px solid #fbf3e466;border-radius:22px;background:#fbf3e4c2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#0d0a2c;font:600 13px/1.4 "Instrument Sans",sans-serif;text-align:center;box-shadow:0 8px 24px #0004;cursor:pointer;opacity:0;visibility:hidden;scale:.6;transform-origin:left bottom;transition:opacity .25s,scale .35s cubic-bezier(.3,1.6,.5,1),visibility .25s}
+#cloud.show{opacity:1;visibility:visible;scale:1}
+.puff{position:fixed;z-index:12;border-radius:50%;background:#fbf3e4d9;pointer-events:none;translate:-50% -50%;opacity:0;transition:opacity .25s}
+#cloud.show~.puff{opacity:1}
+@media(max-width:800px){#cloud{max-width:min(160px,42vw);padding:9px 11px;font-size:12px}}
+.stack .card,#projects .work{cursor:pointer}
+</style>
 <script>
 (() => {
-  /* Menu mein Experience aur Education */
-  const nav = document.querySelector('nav');
-  const addLink = (id, text, beforeId) => {
-    const a = document.createElement('a');
-    a.href = '#' + id;
-    a.textContent = text;
-    a.onclick = e => {
-      e.preventDefault();
-      document.getElementById(id).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
-    };
-    nav.querySelector(`a[href="#${beforeId}"]`).before(a);
+  /* EDIT: what the character says about each project (name must match the card) */
+  const ABOUT = {
+    "NestMate": "This is NestMate! It helps people find a flatmate whose daily habits match theirs: sleep, cleanliness, guests and money.",
+    "LeetCode Solutions": "My problem-solving practice. These are my own LeetCode solutions.",
+    "Cogniverse": "An interactive trip through the evolution of science, built with HTML, CSS and JavaScript.",
+    "My portfolio": "That’s the site you’re on right now! Projects, experience and me in 3D blocks.",
+    "My first HTML & CSS project": "Where it started: a club website made with only HTML and CSS."
   };
-  addLink('experience', 'Experience', 'skills');
-  addLink('education', 'Education', 'contact');
+  /* Festivals by the visitor's own date. Year-month-day ones change yearly: add new ones each January. */
+  const FESTIVALS = {
+    "1-1": "Happy New Year! 🎉", "1-26": "Happy Republic Day! 🇮🇳", "8-15": "Happy Independence Day! 🇮🇳",
+    "10-2": "Happy Gandhi Jayanti!", "12-25": "Merry Christmas! 🎄", "12-31": "Happy New Year’s Eve! 🥳",
+    "2027-3-10": "Eid Mubarak! 🌙", "2027-3-22": "Happy Holi! 🎨", "2027-3-23": "Happy Holi! 🎨",
+    "2027-8-17": "Happy Raksha Bandhan!", "2027-8-25": "Happy Janmashtami!", "2027-9-4": "Happy Ganesh Chaturthi!",
+    "2027-10-9": "Happy Dussehra! 🏹", "2027-10-29": "Happy Diwali! 🪔"
+  };
+  /* What he says the first time you reach each section */
+  const TOUR = {
+    about: "A little about me. Keep scrolling!",
+    journey: "This is how I got here, one step at a time.",
+    experience: "Two frontend internships so far.",
+    skills: "My toolkit. Hover or tap a skill!",
+    featured: "Tap any project card and I’ll explain it.",
+    education: "College, wins and practice.",
+    contact: "Liked it? Send me a message. I’d love to hear from you!"
+  };
 
-  addEventListener('scroll', () => {
-    let cur = '';
-    ['about', 'journey', 'experience', 'skills', 'featured', 'education', 'contact'].forEach(id => {
-      if (document.getElementById(id).getBoundingClientRect().top < innerHeight / 2) cur = id;
+  const cloud = document.createElement("button");
+  cloud.type = "button";
+  cloud.id = "cloud";
+  cloud.setAttribute("aria-live", "polite");
+  document.body.append(cloud);
+  const puffs = [7, 11, 15].map((size) => {
+    const p = document.createElement("i");
+    p.className = "puff";
+    p.style.width = p.style.height = size + "px";
+    document.body.append(p);
+    return p;
+  });
+  let timer, busyUntil = 0, queue = [];
+
+  const hide = () => { cloud.classList.remove("show"); window.talking = false; };
+  const say = (text, ms = 5000) => {
+    clearTimeout(timer);
+    cloud.textContent = text;
+    cloud.classList.add("show");
+    window.talking = true;
+    busyUntil = Date.now() + ms;
+    timer = setTimeout(() => (queue.length ? say(...queue.shift()) : hide()), ms);
+  };
+  cloud.onclick = (e) => {
+    e.stopPropagation();
+    clearTimeout(timer);
+    queue.length ? say(...queue.shift()) : (hide(), (busyUntil = 0));
+  };
+
+  /* keep the cloud just above his head */
+  (function follow() {
+    requestAnimationFrame(follow);
+    if (!window.talking) return;
+    const buddy = document.getElementById("buddy");
+    const r = buddy ? buddy.getBoundingClientRect() : { left: innerWidth - 100, top: innerHeight - 130, width: 90, height: 120 };
+    const w = cloud.offsetWidth, h = cloud.offsetHeight;
+    const big = r.height > 250; /* large in the first screen: sit beside his head */
+    /* his head inside the character canvas, then the bubble up and to the right of it */
+    const headX = r.left + r.width * 0.66, headY = r.top + r.height * (big ? 0.11 : 0.08);
+    const x = Math.max(8, Math.min(innerWidth - w - 8, headX + 22));
+    const y = Math.max(76, Math.min(innerHeight - h - 10, headY - h - 34));
+    cloud.style.left = x + "px";
+    cloud.style.top = y + "px";
+    const beside = y + h > headY - 8; /* no room above: the bubble sits next to his head */
+    const endX = beside ? x + 4 : Math.max(x + 22, Math.min(x + w - 22, headX + 14));
+    const endY = beside ? y + h - 8 : y + h;
+    puffs.forEach((p, i) => {
+      const t = [0.12, 0.45, 0.82][i];
+      p.style.left = headX + (endX - headX) * t + "px";
+      p.style.top = headY + (endY - headY) * t + "px";
     });
-    nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + cur));
+  })();
+
+  /* 1. greet after the intro screen has gone */
+  const greet = () => {
+    const intro = document.getElementById("load");
+    if (intro && getComputedStyle(intro).display !== "none") return setTimeout(greet, 300);
+    const now = new Date(), hour = now.getHours();
+    const hello = hour >= 5 && hour < 12 ? "Good morning" : hour >= 12 && hour < 17 ? "Good afternoon" : hour >= 17 && hour < 22 ? "Good evening" : "Hello, night owl";
+    const md = `${now.getMonth() + 1}-${now.getDate()}`;
+    const wish = FESTIVALS[`${now.getFullYear()}-${md}`] || FESTIVALS[md];
+    if (wish) queue.push([wish, 4000]);
+    queue.push(["Scroll down and I’ll show you around. 👇", 4500]);
+    say(`${hello}! I’m Lakshya’s mini-me. 👋`, 3500);
+  };
+  setTimeout(greet, 800);
+
+  /* 2. little tour while scrolling, each line once */
+  const seen = new Set();
+  let wait;
+  addEventListener("scroll", () => {
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const id = Object.keys(TOUR).reverse().find((k) => {
+        const el = document.getElementById(k);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
+      });
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      queue = [];
+      say(TOUR[id], 4000);
+    }, 350);
   }, { passive: true });
 
-  /* About: word-by-word effect wapas */
-  if (window.gsap && !calm) {
-    const say = document.getElementById('say');
-    say.innerHTML = say.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
-    gsap.from(say.children, { opacity: .12, stagger: .1,
-      scrollTrigger: { trigger: say, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-  }
+  /* 3. explain the project that was clicked (buttons and links work as before) */
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("a,button,input,textarea,dialog")) return;
+    const item = e.target.closest(".stack .card, #projects .work");
+    if (!item) return;
+    const name = item.querySelector("h3").textContent;
+    const text = ABOUT[name] || item.querySelector("p")?.textContent || "A project of mine. Open the code to see more!";
+    queue = [];
+    say(text, 8000);
+  });
 })();
 </script>
-  </body>
+</body>
 </html>
