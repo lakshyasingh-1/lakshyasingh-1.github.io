@@ -76,6 +76,10 @@
         color: inherit;
         text-decoration: none;
       }
+      ::selection {
+        background: transparent;
+        color: inherit;
+      }
       .skip-link {
         position: fixed;
         left: 16px;
@@ -1513,9 +1517,6 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
           d.style.display = "block";
           addEventListener("pointermove", (e) =>
             gsap.to(d, { x: e.clientX, y: e.clientY, duration: 0.25 }),
-          );
-          addEventListener("pointerover", (e) =>
-            gsap.to(d, { scale: e.target.closest("a,button,.work") ? 3 : 1 }),
           );
           all(".mag").forEach((b) => {
             b.onpointermove = (e) => {
