@@ -10,8 +10,13 @@
       name="description"
       content="Portfolio of Lakshya Pratap Singh, a B.Tech CSE student and frontend developer working with C++, JavaScript, HTML, CSS and DSA."
     />
+    <meta name="theme-color" content="#0d0a2c" />
+    <meta property="og:description" content="Explore Lakshya Pratap Singh's projects, experience, skills and education." />
+    <meta name="twitter:description" content="Explore Lakshya Pratap Singh's projects, experience, skills and education." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lakshyasingh-1.github.io/" />
     <!-- Replace with your real deployed URL -->
-    <link rel="canonical" href="https://lakshyasingh-1-github-io.vercel.app/" />
+    <link rel="canonical" href="https://lakshyasingh-1.github.io/" />
     <meta
       property="og:title"
       content="Lakshya Pratap Singh | Frontend Developer"
@@ -33,15 +38,9 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%236f8233' d='M8 100V84h84v16z'/><path fill='%231b1b20' d='M30 84h40L60 94 50 86 40 94z'/><path fill='%23c4845a' d='M18 20h64v64H18z'/><path fill='%231b1311' d='M14 14h12V6h20V2h28v8h12v24h-8V26H22v18h-8z'/><path fill='%231b1311' d='M27 36h18v5H27zM55 36h18v5H55zM34 49h6v10h-6zM60 49h6v10h-6z'/><path fill='none' stroke='%238b95b5' stroke-width='4' d='M25 44h22v20H25zM53 44h22v20H53zM47 51h6'/><path fill='none' stroke='%237a3b32' stroke-width='4' d='M38 71l5 4h14l5-4'/><path fill='%23e0b040' d='M82 56h5v12h-5z'/></svg>"
-    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%236f8233' d='M8 100V84h84v16z'/><path fill='%231b1b20' d='M30 84h40L60 94 50 86 40 94z'/><path fill='%23c4845a' d='M18 20h64v64H18z'/><path fill='%231b1311' d='M14 14h12V6h20V2h28v8h12v24h-8V26H22v18h-8z'/><path fill='%231b1311' d='M27 36h18v5H27zM55 36h18v5H55zM34 49h6v10h-6zM60 49h6v10h-6z'/><path fill='none' stroke='%238b95b5' stroke-width='4' d='M25 44h22v20H25zM53 44h22v20H53zM47 51h6'/><path fill='none' stroke='%237a3b32' stroke-width='4' d='M38 71l5 4h14l5-4'/><path fill='%23e0b040' d='M82 56h5v12h-5z'/></svg>" />
     <style>
       body {
-        -webkit-user-select: none;
-        user-select: none;
-        -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
       }
       input,
@@ -76,6 +75,21 @@
       a {
         color: inherit;
         text-decoration: none;
+      }
+      .skip-link {
+        position: fixed;
+        left: 16px;
+        top: -80px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: #fbf3e4;
+        color: #0d0a2c;
+        font-weight: 700;
+        transition: top 0.2s;
+      }
+      .skip-link:focus {
+        top: 16px;
       }
       h1,
       h2,
@@ -796,99 +810,34 @@
         line-height: 1.15;
         cursor: pointer;
       }
-      #menu {
-        display: none;
+    #menu{display:none}
+      @media (min-width:801px){#experience,#skills,#projects,#education{padding-right:max(6vw,250px)}}
+      @media (max-width:1100px){nav{gap:8px;padding:10px 14px}}
+      @media (max-width:800px){
+        nav{width:calc(100vw - 24px);max-width:420px;overflow:visible;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0;padding:6px 12px;border-radius:24px;background:#0d0a2cf2}
+        #menu{display:block;background:none;border:0;color:inherit;font:600 15px "Instrument Sans",sans-serif;padding:8px;cursor:pointer}
+        nav a{display:none}
+        nav.open{max-height:calc(100svh - 32px);overflow-y:auto}
+        nav.open a{display:block;order:2;flex-basis:100%;padding:10px 12px;font-size:16px}
+        .stack.live{height:calc(100svh - 190px)}
+        .card{padding:16px;gap:8px}
+        .card>p{flex:none;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+        .card .btn{padding:7px 14px;font-size:13px;margin:4px 6px 0 0}
+        .shot{min-height:0}
+        h2{overflow-wrap:anywhere}
       }
-      @media (min-width: 801px) {
-        #experience,
-        #skills,
-        #projects,
-        #education {
-          padding-right: max(6vw, 250px);
-        }
-      }
-      @media (max-width: 1100px) {
-        nav {
-          gap: 8px;
-          padding: 10px 14px;
-        }
-      }
-      @media (max-width: 800px) {
-        nav {
-          width: calc(100vw - 24px);
-          max-width: 420px;
-          overflow: visible;
-          flex-wrap: wrap;
-          justify-content: space-between;
-          align-items: center;
-          gap: 0;
-          padding: 6px 12px;
-          border-radius: 24px;
-          background: #0d0a2cf2;
-        }
-        #menu {
-          display: block;
-          background: none;
-          border: 0;
-          color: inherit;
-          font:
-            600 15px "Instrument Sans",
-            sans-serif;
-          padding: 8px;
-          cursor: pointer;
-        }
-        nav a {
-          display: none;
-        }
-        nav.open {
-          max-height: calc(100svh - 32px);
-          overflow-y: auto;
-        }
-        nav.open a {
-          display: block;
-          order: 2;
-          flex-basis: 100%;
-          padding: 10px 12px;
-          font-size: 16px;
-        }
-        .stack.live {
-          height: calc(100svh - 190px);
-        }
-        .card {
-          padding: 16px;
-          gap: 8px;
-        }
-        .card > p {
-          flex: none;
-          font-size: 14px;
-          line-height: 1.4;
-          display: -webkit-box;
-          -webkit-box-orient: vertical;
-          -webkit-line-clamp: 3;
-          overflow: hidden;
-        }
-        .card .btn {
-          padding: 7px 14px;
-          font-size: 13px;
-          margin: 4px 6px 0 0;
-        }
-        .shot {
-          min-height: 0;
-        }
-        h2 {
-          overflow-wrap: anywhere;
-        }
-      }
+      #load{padding:0;background:#0d0a2c}
     </style>
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div id="load" class="big" aria-hidden="true"></div>
     <div id="dot"></div>
     <div id="bar"></div>
     <canvas id="bg" aria-hidden="true"></canvas>
-    <nav>
-      <button id="menu" type="button" aria-expanded="false">☰ Menu</button>
+    <nav aria-label="Primary navigation">
+      <button id="menu" type="button" aria-expanded="false" aria-label="Open navigation menu">☰ Menu</button>
       <a href="#about">About</a>
       <a href="#journey">Journey</a>
       <a href="#experience">Experience</a>
@@ -898,6 +847,7 @@
       <a href="#contact">Contact</a>
     </nav>
 
+    <main id="main-content">
     <section class="hero">
       <div
         class="photo"
@@ -1037,16 +987,17 @@
         method="POST"
         style="max-width: 700px"
       >
+        <input type="hidden" name="_gotcha" />
         <label for="f-name">Your name</label>
-        <input id="f-name" name="name" required />
+        <input id="f-name" name="name" autocomplete="name" required />
         <label for="f-email">Your email</label>
-        <input id="f-email" name="email" type="email" required />
+        <input id="f-email" name="email" type="email" autocomplete="email" required />
         <label for="f-subject">Subject</label>
         <input id="f-subject" name="subject" />
         <label for="f-message">Your message</label>
         <textarea id="f-message" name="message" rows="4" required></textarea>
-        <button class="btn on mag">Send message</button>
-        <p id="status" role="status"></p>
+        <button class="btn on mag" type="submit">Send message</button>
+        <p id="status" role="status" aria-live="polite"></p>
       </form>
       <p style="margin-top: 50px">
         <a class="btn" href="mailto:lakshyapratapsingh9935@gmail.com">Email</a>
@@ -1066,6 +1017,7 @@
         >
       </p>
     </section>
+    </main>
 
     <footer><div class="end big" aria-hidden="true">LAKSHYA</div></footer>
 
@@ -1156,15 +1108,190 @@
             ),
           "#contact",
         );
+
       })();
+    </script>
+    <script>
+      /* Opening: blocks fly in, lock into crisp letters, burst, then tiles clear away */
+      function blockIntro(load, reveal) {
+        const c = document.createElement("canvas"), g = c.getContext("2d");
+        load.textContent = "";
+        load.append(c);
+        load.style.display = "block";
+        const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+        c.width = W * dpr;
+        c.height = H * dpr;
+        c.style.cssText = "width:100%;height:100%;display:block";
+        g.scale(dpr, dpr);
+
+        const NAME = "LAKSHYA", FAMILY = '"Bricolage Grotesque", "Arial Black", Arial, sans-serif';
+        const clamp = (v) => Math.min(1, Math.max(0, v));
+        let t = 0, last = 0, speed = 1, shown = false, done = false;
+        let size, cell, cy;
+        const blocks = [];
+
+        function build() {
+          g.font = `800 100px ${FAMILY}`;
+          size = Math.min((W * 0.88 * 100) / g.measureText(NAME).width, H * 0.3);
+          cy = H * 0.43;
+          cell = Math.max(4, size / 22);
+          /* draw the same text very small: every filled pixel becomes one block */
+          const o = document.createElement("canvas"), x = o.getContext("2d");
+          o.width = Math.ceil(W / cell);
+          o.height = Math.ceil(H / cell);
+          x.scale(1 / cell, 1 / cell);
+          x.font = `800 ${size}px ${FAMILY}`;
+          x.textAlign = "center";
+          x.textBaseline = "middle";
+          x.fillText(NAME, W / 2, cy);
+          const data = x.getImageData(0, 0, o.width, o.height).data;
+          const colours = ["#ffb72b", "#ff5c39", "#ff8fb1", "#fbf3e4"];
+          for (let r = 0; r < o.height; r++)
+            for (let i = 0; i < o.width; i++)
+              if (data[(r * o.width + i) * 4 + 3] > 120) {
+                const a = Math.random() * Math.PI * 2, far = Math.max(W, H) * (0.5 + Math.random() * 0.6);
+                blocks.push({
+                  x: (i + 0.5) * cell, y: (r + 0.5) * cell,
+                  sx: W / 2 + Math.cos(a) * far, sy: H / 2 + Math.sin(a) * far,
+                  delay: (i / o.width) * 700 + Math.random() * 300,
+                  spin: (Math.random() - 0.5) * 7,
+                  c: colours[Math.floor(Math.random() * colours.length)],
+                });
+              }
+        }
+
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (!shown) reveal();
+          load.remove();
+        };
+        load.onclick = () => (speed = 5);
+
+        /* one line of text that slides up as it fades in */
+        function line(text, y, px, weight, colour, alpha, spacing) {
+          if (alpha <= 0) return;
+          g.globalAlpha = alpha;
+          g.fillStyle = colour;
+          if ("letterSpacing" in g) g.letterSpacing = spacing + "px";
+          g.font = `${weight} ${px}px ${weight > 700 ? FAMILY : '"Instrument Sans", sans-serif'}`;
+          g.fillText(text, W / 2, y + (1 - alpha) * 24, W * 0.92);
+          if ("letterSpacing" in g) g.letterSpacing = "0px";
+        }
+
+        function frame(now) {
+          if (done) return;
+          t += Math.min(50, now - (last || now)) * speed;
+          last = now;
+          g.clearRect(0, 0, W, H);
+
+          const burst = clamp((t - 4100) / 600), wipe = clamp((t - 4400) / 900);
+          if (!wipe) {
+            g.fillStyle = "#0d0a2c";
+            g.fillRect(0, 0, W, H);
+            const glow = g.createRadialGradient(W / 2, cy, 0, W / 2, cy, Math.max(W, H) * 0.6);
+            glow.addColorStop(0, `rgba(90,50,190,${0.55 * clamp(t / 1500)})`);
+            glow.addColorStop(1, "rgba(13,10,44,0)");
+            g.fillStyle = glow;
+            g.fillRect(0, 0, W, H);
+          } else {
+            load.style.background = "transparent";
+            const tile = Math.max(70, W / 14), nx = Math.ceil(W / tile), ny = Math.ceil(H / tile);
+            g.fillStyle = "#0d0a2c";
+            for (let i = 0; i < nx; i++)
+              for (let j = 0; j < ny; j++) {
+                const s = (tile + 1) * (1 - clamp(wipe * 2 - (i + j) / (nx + ny)));
+                if (s > 0) g.fillRect(i * tile + (tile - s) / 2, j * tile + (tile - s) / 2, s, s);
+              }
+            if (!shown) {
+              shown = true;
+              reveal();
+            }
+          }
+
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+
+          /* rings when the name locks in */
+          [0, 180].forEach((wait) => {
+            const p = clamp((t - 2000 - wait) / 900);
+            if (p > 0 && p < 1) {
+              g.globalAlpha = (1 - p) * 0.6;
+              g.strokeStyle = wait ? "#ff8fb1" : "#ffb72b";
+              g.lineWidth = 3;
+              g.beginPath();
+              g.arc(W / 2, cy, p * Math.max(W, H) * 0.7, 0, Math.PI * 2);
+              g.stroke();
+            }
+          });
+
+          /* flying blocks, which hand over to sharp letters */
+          const solid = clamp((t - 1900) / 350);
+          if (solid < 1)
+            for (const b of blocks) {
+              const p = clamp((t - b.delay) / 1100), e = 1 - (1 - p) ** 4;
+              const s = cell * 0.9 * (1 + (1 - e) * 2.5);
+              g.save();
+              g.globalAlpha = p * (1 - solid);
+              g.translate(b.sx + (b.x - b.sx) * e, b.sy + (b.y - b.sy) * e);
+              g.rotate((1 - e) * b.spin);
+              g.fillStyle = b.c;
+              g.fillRect(-s / 2, -s / 2, s, s);
+              g.restore();
+            }
+          if (solid > 0 && burst < 1) {
+            const zoom = 1 + burst * burst * 5, depth = Math.max(3, size * 0.045);
+            g.save();
+            g.translate(W / 2, cy);
+            g.scale(zoom, zoom);
+            g.globalAlpha = solid * (1 - burst);
+            g.font = `800 ${size}px ${FAMILY}`;
+            g.fillStyle = "#ff5c39";
+            g.fillText(NAME, depth, depth);
+            g.fillStyle = "#fbf3e4";
+            g.fillText(NAME, 0, 0);
+            g.restore();
+          }
+
+          const out = 1 - burst, small = W < 700;
+          line("PRATAP SINGH", cy + size * 0.68, Math.max(24, size * 0.26), 800, "#ffb72b", clamp((t - 2250) / 500) * out, small ? 5 : 14);
+          line(small ? "Frontend Developer · C++" : "Frontend Developer  ·  C++ Programmer", cy + size * 0.68 + Math.max(42, size * 0.3), small ? 16 : 20, 600, "#fbf3e4", clamp((t - 2650) / 500) * out, 0.5);
+
+          /* progress bar and skip hint */
+          g.globalAlpha = 1 - clamp((t - 4000) / 300);
+          g.fillStyle = "#fbf3e422";
+          g.fillRect(24, H - 52, W - 48, 4);
+          g.fillStyle = "#ffb72b";
+          g.fillRect(24, H - 52, (W - 48) * clamp(t / 4000), 4);
+          g.fillStyle = "#fbf3e4";
+          g.font = '600 14px "Instrument Sans", sans-serif';
+          g.fillText("Tap to skip", W / 2, H - 26);
+          g.globalAlpha = 1;
+
+          t < 5400 ? requestAnimationFrame(frame) : finish();
+        }
+
+        /* wait for the display font, but never for long */
+        const font = document.fonts ? document.fonts.load('800 100px "Bricolage Grotesque"') : Promise.resolve();
+        Promise.race([font, new Promise((r) => setTimeout(r, 1200))])
+          .catch(() => {})
+          .then(() => {
+            build();
+            requestAnimationFrame(frame);
+          });
+        setTimeout(finish, 12000); /* never leave the page covered */
+      }
     </script>
     <script>
       const $ = (id) => document.getElementById(id),
         all = (s) => [...document.querySelectorAll(s)];
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
         fine = matchMedia("(pointer: fine)").matches;
+      const saveScrollPosition = () =>
+        sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
+      addEventListener("scroll", saveScrollPosition, { passive: true });
       $("tape").textContent =
-        "C++ ✦ JavaScript ✦ HTML ✦ CSS ✦ DSA ✦ SQL ✦ Python + ".repeat(8);
+        "C++ ✦ JavaScript ✦ HTML ✦ CSS ✦ DSA ✦ SQL ✦ ".repeat(8);
 
       /* Liquid aurora background (WebGL) */
       const cv = $("bg"),
@@ -1259,42 +1386,9 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
                 onComplete: () => gsap.set(i, { clearProps: "color" }),
               })),
         );
-        const load = $("load"),
-          n = { v: 0 },
-          hi = [
-            "नमस्ते, I’m Lakshya",
-            "Ideas in. Code out.",
-            "I build for the web",
-            "Welcome to my world",
-          ];
-        load.style.display = "flex";
-        const intro = gsap.timeline();
-        load.onclick = () => intro.timeScale(5);
+        const load = $("load");
+        const intro = gsap.timeline({ paused: true });
         intro
-          .to(n, {
-            v: 3.999,
-            duration: 4,
-            ease: "none",
-            onUpdate: () => {
-              const line = hi[n.v | 0];
-              if (load.textContent !== line) {
-                load.innerHTML = `<span>${line}</span>`;
-                gsap.from(load.firstChild, {
-                  y: 50,
-                  opacity: 0,
-                  scale: 0.92,
-                  duration: 0.45,
-                  ease: "back.out(1.7)",
-                });
-              }
-            },
-          })
-          .to(load, {
-            yPercent: -100,
-            duration: 0.8,
-            ease: "expo.inOut",
-            onComplete: () => load.remove(),
-          })
           .from(
             ".line i",
             {
@@ -1306,10 +1400,31 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
               onComplete: () =>
                 all(".line").forEach((l) => (l.style.overflow = "visible")),
             },
-            "-=.3",
+             "-=.3",
           );
-        if (window !== window.parent)
-          intro.progress(1); /* no intro inside a preview */
+        const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+        const savedScrollY = Number(sessionStorage.getItem("portfolio-scroll-y") || 0);
+        const reloadAtTop = navigationType === "reload" && savedScrollY < 40;
+        const directSection = navigationType !== "reload" && location.hash.length > 1;
+        window.skipLandingIntro =
+          window !== window.parent ||
+          (navigationType === "reload" && !reloadAtTop) ||
+          directSection;
+        if (reloadAtTop && location.hash) {
+          history.replaceState(null, "", location.pathname + location.search);
+          scrollTo(0, 0);
+        }
+        if (window.skipLandingIntro) {
+          load.remove(); /* no intro inside a preview */
+          intro.progress(1);
+        } else {
+          window.dropAt = 0; /* the character waits in the sky */
+          blockIntro(load, () => {
+            intro.play();
+            window.dropAt = performance.now() + 100;
+            setTimeout(() => dispatchEvent(new Event("pointerdown")), 1000); /* ripple as he lands */
+          });
+        }
         $("say").innerHTML = $("say")
           .textContent.split(" ")
           .map((w) => `<span>${w}</span>`)
@@ -1476,16 +1591,9 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
             const phone = innerWidth < 801,
               z = r.width / 1280,
               f = b.firstElementChild;
-            Object.assign(
-              f.style,
-              phone
-                ? { width: "100%", height: "100%", transform: "none" }
-                : {
-                    width: "1280px",
-                    height: r.height / z + "px",
-                    transform: `scale(${z})`,
-                  },
-            );
+            Object.assign(f.style, phone
+              ? { width: "100%", height: "100%", transform: "none" }
+              : { width: "1280px", height: r.height / z + "px", transform: `scale(${z})` });
           }),
         );
         all(".shot").forEach((b) => fit.observe(b));
@@ -1526,6 +1634,7 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
             let el = $(a.hash.slice(1));
             if (!el) return;
             e.preventDefault();
+            history.pushState(null, "", a.hash);
             if (el.parentElement.classList.contains("pin-spacer"))
               el = el.parentElement;
             el.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
@@ -1540,22 +1649,10 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
             scrollY / Math.max(1, document.body.scrollHeight - innerHeight) +
             " 1";
           let cur = "";
-          [
-            "about",
-            "journey",
-            "experience",
-            "skills",
-            "featured",
-            "projects",
-            "education",
-            "contact",
-          ].forEach((id) => {
-            if ($(id).getBoundingClientRect().top < innerHeight / 2)
-              cur = id === "projects" ? "featured" : id;
+          ["about", "journey", "experience", "skills", "featured", "projects", "education", "contact"].forEach((id) => {
+            if ($(id).getBoundingClientRect().top < innerHeight / 2) cur = id === "projects" ? "featured" : id;
           });
-          all("nav a").forEach((a) =>
-            a.classList.toggle("on", a.hash === "#" + cur),
-          );
+          all("nav a").forEach((a) => a.classList.toggle("on", a.hash === "#" + cur));
         },
         { passive: true },
       );
@@ -1564,11 +1661,11 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
         nav.classList.toggle("open", open);
         $("menu").textContent = open ? "✕ Close" : "☰ Menu";
         $("menu").setAttribute("aria-expanded", open);
+        $("menu").setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       };
       $("menu").onclick = () => setMenu(!nav.classList.contains("open"));
       document.addEventListener("click", (e) => {
-        if (e.target.closest("nav a") || !nav.contains(e.target))
-          setMenu(false);
+        if (e.target.closest("nav a") || !nav.contains(e.target)) setMenu(false);
       });
       addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
       addEventListener(
@@ -1724,7 +1821,7 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
 
         const m = { x: 0, y: 0 };
         let top0 = 0,
-          shown = 0,
+          shown = window.skipLandingIntro ? 1 : 0,
           step = 0,
           lastY = scrollY;
         /* emotions */
@@ -1843,6 +1940,14 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
             h = w / 0.75,
             lerp = (a, b) => a + (b - a) * k;
           shown += (1 - shown) * 0.1;
+          let fall = 0; /* 1 = high above the screen, 0 = landed */
+          if (window.dropAt !== undefined) {
+            let d = window.dropAt ? Math.min(1, Math.max(0, (performance.now() - window.dropAt) / 1200)) : 0;
+            const n1 = 7.5625, d1 = 2.75;
+            const bounce = d < 1 / d1 ? n1 * d * d : d < 2 / d1 ? n1 * (d -= 1.5 / d1) * d + 0.75 : d < 2.5 / d1 ? n1 * (d -= 2.25 / d1) * d + 0.9375 : n1 * (d -= 2.625 / d1) * d + 0.984375;
+            fall = 1 - bounce;
+          }
+          cv.style.translate = `0 ${-fall * innerHeight}px`;
           Object.assign(cv.style, {
             left: lerp(top0.x, innerWidth - w - 6) + "px",
             top: lerp(top0.y, innerHeight - h - 4) + "px",
@@ -2172,362 +2277,189 @@ c=mix(c,c.gbr,smoothstep(.25,.6,s));c=mix(c,c.brg,smoothstep(.7,.95,s));gl_FragC
       })();
     </script>
     <style>
-      .badge {
-        align-self: flex-start;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 18px;
-        padding: 7px 16px;
-        border: 1px solid #fbf3e455;
-        border-radius: 30px;
-        background: #0d0a2caa;
-        font-size: 14px;
-        font-weight: 600;
-      }
-      .badge i {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #5dff9b;
-        animation: beat 1.8s infinite;
-      }
-      @keyframes beat {
-        50% {
-          box-shadow: 0 0 0 8px #5dff9b22;
-        }
-      }
-      #case {
-        margin: auto;
-        width: min(620px, 92vw);
-        max-height: 85svh;
-        padding: 32px;
-        border: 0;
-        border-radius: 28px;
-        background: #fbf3e4;
-        color: #0d0a2c;
-      }
-      #case::backdrop {
-        background: #0d0a2ccc;
-        backdrop-filter: blur(8px);
-      }
-      #case h3 {
-        font-size: 1.3rem;
-        margin: 20px 0 6px;
-      }
-      #case .btn {
-        margin: 22px 8px 0 0;
-        border-color: #0d0a2c66;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .badge i {
-          animation: none;
-        }
-      }
-    </style>
-    <script>
-      (() => {
-        /* EDIT */
-        const STATUS = "Open to internships";
-        const HARD =
-          ""; /* sabse mushkil hissa aur kaise solve kiya (English) */
-        const LEARNT = ""; /* kya seekha (English) */
+.badge{align-self:flex-start;display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:7px 16px;border:1px solid #fbf3e455;border-radius:30px;background:#0d0a2caa;font-size:14px;font-weight:600}
+.badge i{width:9px;height:9px;border-radius:50%;background:#5dff9b;animation:beat 1.8s infinite}
+@keyframes beat{50%{box-shadow:0 0 0 8px #5dff9b22}}
+#case{margin:auto;width:min(620px,92vw);max-height:85svh;padding:32px;border:0;border-radius:28px;background:#fbf3e4;color:#0d0a2c}
+#case::backdrop{background:#0d0a2ccc;backdrop-filter:blur(8px)}
+#case h3{font-size:1.3rem;margin:20px 0 6px}
+#case .btn{margin:22px 8px 0 0;border-color:#0d0a2c66}
+@media(prefers-reduced-motion:reduce){.badge i{animation:none}}
+</style>
+<script>
+(() => {
+  /* EDIT */
+  const STATUS = 'Open to internships';
+  const HARD = 'Translating subjective lifestyle preferences into clear, comparable matching criteria while keeping the interface simple and useful.';
+  const LEARNT = 'Structuring a full product, connecting the frontend to Supabase, and improving the design around real user needs.';
 
-        const part = (title, text) =>
-          text ? `<h3>${title}</h3><p>${text}</p>` : "";
-        const box = document.createElement("dialog");
-        box.id = "case";
-        box.innerHTML =
-          '<h2 style="font-size:2.4rem;margin:0">NestMate</h2>' +
-          '<p style="margin-top:10px;font-weight:600">A flatmate matching web app made for India.</p>' +
-          part(
-            "The problem",
-            "Sharing a flat is about much more than splitting rent. Two people can agree on the budget and the location, and still struggle to live together because one sleeps early and the other stays up late, or they disagree about cleanliness, guests and shared expenses. These differences often show up only after moving in.",
-          ) +
-          part(
-            "The idea",
-            "NestMate puts those everyday habits at the centre of the search. Instead of looking only for someone with a room or a budget, it helps people find a flatmate whose way of living fits their own.",
-          ) +
-          part(
-            "What it matches on",
-            "Sleep schedule, cleanliness, comfort with guests and how money is handled, along with budget and lifestyle.",
-          ) +
-          part(
-            "Who it is for",
-            "Students and working professionals in India who are moving to a new place and want to know more about a potential flatmate before sharing a home.",
-          ) +
-          part(
-            "Built with",
-            "HTML, CSS and JavaScript for the interface, with Supabase for the backend.",
-          ) +
-          part("Hardest part", HARD) +
-          part("What I learnt", LEARNT) +
-          `<a class="btn" href="${LIVE[0].homepage}" target="_blank" rel="noopener">Live demo</a><button class="btn" type="button">Close</button>`;
-        document.body.append(box);
-        box.querySelector("button").onclick = () => box.close();
+  const part = (title, text) => text ? `<h3>${title}</h3><p>${text}</p>` : '';
+  const box = document.createElement('dialog');
+  box.id = 'case';
+    box.innerHTML = '<h2 style="font-size:2.4rem;margin:0">NestMate</h2>' +
+    '<p style="margin-top:10px;font-weight:600">A flatmate matching web app made for India.</p>' +
+    part('The problem', 'Sharing a flat is about much more than splitting rent. Two people can agree on the budget and the location, and still struggle to live together because one sleeps early and the other stays up late, or they disagree about cleanliness, guests and shared expenses. These differences often show up only after moving in.') +
+    part('The idea', 'NestMate puts those everyday habits at the centre of the search. Instead of looking only for someone with a room or a budget, it helps people find a flatmate whose way of living fits their own.') +
+    part('What it matches on', 'Sleep schedule, cleanliness, comfort with guests and how money is handled, along with budget and lifestyle.') +
+    part('Who it is for', 'Students and working professionals in India who are moving to a new place and want to know more about a potential flatmate before sharing a home.') +
+    part('Built with', 'HTML, CSS and JavaScript for the interface, with Supabase for the backend.') +
+    part('Hardest part', HARD) +
+    part('What I learnt', LEARNT) +
+    `<a class="btn" href="${LIVE[0].homepage}" target="_blank" rel="noopener">Live demo</a><button class="btn" type="button">Close</button>`;
+  document.body.append(box);
+  box.querySelector('button').onclick = () => box.close();
 
-        const stackBox = document.getElementById("stack");
-        const addButton = () => {
-          const card = [...stackBox.querySelectorAll(".card")].find(
-            (c) => c.querySelector("h3").textContent === "NestMate",
-          );
-          if (!card || card.querySelector(".story")) return;
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "btn story";
-          b.textContent = "Case study";
-          b.onclick = () => box.showModal();
-          card.lastElementChild.append(b);
-        };
-        new MutationObserver(addButton).observe(stackBox, { childList: true });
-        addButton();
-      })();
-    </script>
+  const stackBox = document.getElementById('stack');
+  const addButton = () => {
+    const card = [...stackBox.querySelectorAll('.card')].find(c => c.querySelector('h3').textContent === 'NestMate');
+    if (!card || card.querySelector('.story')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn story';
+    b.textContent = 'Case study';
+    b.onclick = () => box.showModal();
+    card.lastElementChild.append(b);
+  };
+  new MutationObserver(addButton).observe(stackBox, { childList: true });
+  addButton();
+})();
+</script>
 
-    <!-- ===== Talking character: greeting, festival wish, project explainer ===== -->
-    <style>
-      #cloud {
-        position: fixed;
-        z-index: 12;
-        width: max-content;
-        max-width: 230px;
-        padding: 11px 15px;
-        border: 1px solid #fbf3e466;
-        border-radius: 22px;
-        background: #fbf3e4c2;
-        -webkit-backdrop-filter: blur(8px);
-        backdrop-filter: blur(8px);
-        color: #0d0a2c;
-        font:
-          600 13px/1.4 "Instrument Sans",
-          sans-serif;
-        text-align: center;
-        box-shadow: 0 8px 24px #0004;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        scale: 0.6;
-        transform-origin: left bottom;
-        transition:
-          opacity 0.25s,
-          scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
-          visibility 0.25s;
-      }
-      #cloud.show {
-        opacity: 1;
-        visibility: visible;
-        scale: 1;
-      }
-      .puff {
-        position: fixed;
-        z-index: 12;
-        border-radius: 50%;
-        background: #fbf3e4d9;
-        pointer-events: none;
-        translate: -50% -50%;
-        opacity: 0;
-        transition: opacity 0.25s;
-      }
-      #cloud.show ~ .puff {
-        opacity: 1;
-      }
-      @media (max-width: 800px) {
-        #cloud {
-          max-width: min(160px, 42vw);
-          padding: 9px 11px;
-          font-size: 12px;
-        }
-      }
-      .stack .card,
-      #projects .work {
-        cursor: pointer;
-      }
-    </style>
-    <script>
-      (() => {
-        /* EDIT: what the character says about each project (name must match the card) */
-        const ABOUT = {
-          NestMate:
-            "This is NestMate! It helps people find a flatmate whose daily habits match theirs: sleep, cleanliness, guests and money.",
-          "LeetCode Solutions":
-            "My problem-solving practice. These are my own LeetCode solutions.",
-          Cogniverse:
-            "An interactive trip through the evolution of science, built with HTML, CSS and JavaScript.",
-          "My portfolio":
-            "That’s the site you’re on right now! Projects, experience and me in 3D blocks.",
-          "My first HTML & CSS project":
-            "Where it started: a club website made with only HTML and CSS.",
-        };
-        /* Festivals by the visitor's own date. Year-month-day ones change yearly: add new ones each January. */
-        const FESTIVALS = {
-          "1-1": "Happy New Year! 🎉",
-          "1-26": "Happy Republic Day! 🇮🇳",
-          "8-15": "Happy Independence Day! 🇮🇳",
-          "10-2": "Happy Gandhi Jayanti!",
-          "12-25": "Merry Christmas! 🎄",
-          "12-31": "Happy New Year’s Eve! 🥳",
-          "2027-3-10": "Eid Mubarak! 🌙",
-          "2027-3-22": "Happy Holi! 🎨",
-          "2027-3-23": "Happy Holi! 🎨",
-          "2027-8-17": "Happy Raksha Bandhan!",
-          "2027-8-25": "Happy Janmashtami!",
-          "2027-9-4": "Happy Ganesh Chaturthi!",
-          "2027-10-9": "Happy Dussehra! 🏹",
-          "2027-10-29": "Happy Diwali! 🪔",
-        };
-        /* What he says the first time you reach each section */
-        const TOUR = {
-          about: "A little about me. Keep scrolling!",
-          journey: "This is how I got here, one step at a time.",
-          experience: "Two frontend internships so far.",
-          skills: "My toolkit. Hover or tap a skill!",
-          featured: "Tap any project card and I’ll explain it.",
-          education: "College, wins and practice.",
-          contact: "Liked it? Send me a message. I’d love to hear from you!",
-        };
+  <!-- ===== Talking character: greeting, festival wish, project explainer ===== -->
+<style>
+#cloud{position:fixed;z-index:12;width:max-content;max-width:230px;padding:11px 15px;border:1px solid #fbf3e466;border-radius:22px;background:#fbf3e4c2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#0d0a2c;font:600 13px/1.4 "Instrument Sans",sans-serif;text-align:center;box-shadow:0 8px 24px #0004;cursor:pointer;opacity:0;visibility:hidden;scale:.6;transform-origin:left bottom;transition:opacity .25s,scale .35s cubic-bezier(.3,1.6,.5,1),visibility .25s}
+#cloud.show{opacity:1;visibility:visible;scale:1}
+.puff{position:fixed;z-index:12;border-radius:50%;background:#fbf3e4d9;pointer-events:none;translate:-50% -50%;opacity:0;transition:opacity .25s}
+#cloud.show~.puff{opacity:1}
+@media(max-width:800px){#cloud{max-width:min(160px,42vw);padding:9px 11px;font-size:12px}}
+.stack .card,#projects .work{cursor:pointer}
+</style>
+<script>
+(() => {
+  /* EDIT: what the character says about each project (name must match the card) */
+  const ABOUT = {
+    "NestMate": "This is NestMate! It helps people find a flatmate whose daily habits match theirs: sleep, cleanliness, guests and money.",
+    "LeetCode Solutions": "My problem-solving practice. These are my own LeetCode solutions.",
+    "Cogniverse": "An interactive trip through the evolution of science, built with HTML, CSS and JavaScript.",
+    "My portfolio": "That’s the site you’re on right now! Projects, experience and me in 3D blocks.",
+    "My first HTML & CSS project": "Where it started: a club website made with only HTML and CSS."
+  };
+  /* Festivals by the visitor's own date. Year-month-day ones change yearly: add new ones each January. */
+  const FESTIVALS = {
+    "1-1": "Happy New Year! 🎉", "1-26": "Happy Republic Day! 🇮🇳", "8-15": "Happy Independence Day! 🇮🇳",
+    "10-2": "Happy Gandhi Jayanti!", "12-25": "Merry Christmas! 🎄", "12-31": "Happy New Year’s Eve! 🥳",
+    "2027-3-10": "Eid Mubarak! 🌙", "2027-3-22": "Happy Holi! 🎨", "2027-3-23": "Happy Holi! 🎨",
+    "2027-8-17": "Happy Raksha Bandhan!", "2027-8-25": "Happy Janmashtami!", "2027-9-4": "Happy Ganesh Chaturthi!",
+    "2027-10-9": "Happy Dussehra! 🏹", "2027-10-29": "Happy Diwali! 🪔"
+  };
+  /* What he says the first time you reach each section */
+  const TOUR = {
+    about: "A little about me. Keep scrolling!",
+    journey: "This is how I got here, one step at a time.",
+    experience: "Two frontend internships so far.",
+    skills: "My toolkit. Hover or tap a skill!",
+    featured: "Tap any project card and I’ll explain it.",
+    education: "College, wins and practice.",
+    contact: "Liked it? Send me a message. I’d love to hear from you!"
+  };
 
-        const cloud = document.createElement("button");
-        cloud.type = "button";
-        cloud.id = "cloud";
-        cloud.setAttribute("aria-live", "polite");
-        document.body.append(cloud);
-        const puffs = [7, 11, 15].map((size) => {
-          const p = document.createElement("i");
-          p.className = "puff";
-          p.style.width = p.style.height = size + "px";
-          document.body.append(p);
-          return p;
-        });
-        let timer,
-          busyUntil = 0,
-          queue = [];
+  const cloud = document.createElement("button");
+  cloud.type = "button";
+  cloud.id = "cloud";
+  cloud.setAttribute("aria-live", "polite");
+  document.body.append(cloud);
+  const puffs = [7, 11, 15].map((size) => {
+    const p = document.createElement("i");
+    p.className = "puff";
+    p.style.width = p.style.height = size + "px";
+    document.body.append(p);
+    return p;
+  });
+  let timer, busyUntil = 0, queue = [];
 
-        const hide = () => {
-          cloud.classList.remove("show");
-          window.talking = false;
-        };
-        const say = (text, ms = 5000) => {
-          clearTimeout(timer);
-          cloud.textContent = text;
-          cloud.classList.add("show");
-          window.talking = true;
-          busyUntil = Date.now() + ms;
-          timer = setTimeout(
-            () => (queue.length ? say(...queue.shift()) : hide()),
-            ms,
-          );
-        };
-        cloud.onclick = (e) => {
-          e.stopPropagation();
-          clearTimeout(timer);
-          queue.length ? say(...queue.shift()) : (hide(), (busyUntil = 0));
-        };
+  const hide = () => { cloud.classList.remove("show"); window.talking = false; };
+  const say = (text, ms = 5000) => {
+    clearTimeout(timer);
+    cloud.textContent = text;
+    cloud.classList.add("show");
+    window.talking = true;
+    busyUntil = Date.now() + ms;
+    timer = setTimeout(() => (queue.length ? say(...queue.shift()) : hide()), ms);
+  };
+  cloud.onclick = (e) => {
+    e.stopPropagation();
+    clearTimeout(timer);
+    queue.length ? say(...queue.shift()) : (hide(), (busyUntil = 0));
+  };
 
-        /* keep the cloud just above his head */
-        (function follow() {
-          requestAnimationFrame(follow);
-          if (!window.talking) return;
-          const buddy = document.getElementById("buddy");
-          const r = buddy
-            ? buddy.getBoundingClientRect()
-            : {
-                left: innerWidth - 100,
-                top: innerHeight - 130,
-                width: 90,
-                height: 120,
-              };
-          const w = cloud.offsetWidth,
-            h = cloud.offsetHeight;
-          const big =
-            r.height > 250; /* large in the first screen: sit beside his head */
-          /* his head inside the character canvas, then the bubble up and to the right of it */
-          const headX = r.left + r.width * 0.66,
-            headY = r.top + r.height * (big ? 0.11 : 0.08);
-          const x = Math.max(8, Math.min(innerWidth - w - 8, headX + 22));
-          const y = Math.max(
-            76,
-            Math.min(innerHeight - h - 10, headY - h - 34),
-          );
-          cloud.style.left = x + "px";
-          cloud.style.top = y + "px";
-          const beside =
-            y + h >
-            headY - 8; /* no room above: the bubble sits next to his head */
-          const endX = beside
-            ? x + 4
-            : Math.max(x + 22, Math.min(x + w - 22, headX + 14));
-          const endY = beside ? y + h - 8 : y + h;
-          puffs.forEach((p, i) => {
-            const t = [0.12, 0.45, 0.82][i];
-            p.style.left = headX + (endX - headX) * t + "px";
-            p.style.top = headY + (endY - headY) * t + "px";
-          });
-        })();
+  /* keep the cloud just above his head */
+  (function follow() {
+    requestAnimationFrame(follow);
+    if (!window.talking) return;
+    const buddy = document.getElementById("buddy");
+    const r = buddy ? buddy.getBoundingClientRect() : { left: innerWidth - 100, top: innerHeight - 130, width: 90, height: 120 };
+    const w = cloud.offsetWidth, h = cloud.offsetHeight;
+    const big = r.height > 250; /* large in the first screen: sit beside his head */
+    /* his head inside the character canvas, then the bubble up and to the right of it */
+    const headX = r.left + r.width * 0.66, headY = r.top + r.height * (big ? 0.11 : 0.08);
+    const x = Math.max(8, Math.min(innerWidth - w - 8, headX + 22));
+    const y = Math.max(76, Math.min(innerHeight - h - 10, headY - h - 34));
+    cloud.style.left = x + "px";
+    cloud.style.top = y + "px";
+    const beside = y + h > headY - 8; /* no room above: the bubble sits next to his head */
+    const endX = beside ? x + 4 : Math.max(x + 22, Math.min(x + w - 22, headX + 14));
+    const endY = beside ? y + h - 8 : y + h;
+    puffs.forEach((p, i) => {
+      const t = [0.12, 0.45, 0.82][i];
+      p.style.left = headX + (endX - headX) * t + "px";
+      p.style.top = headY + (endY - headY) * t + "px";
+    });
+  })();
 
-        /* 1. greet after the intro screen has gone */
-        const greet = () => {
-          const intro = document.getElementById("load");
-          if (intro && getComputedStyle(intro).display !== "none")
-            return setTimeout(greet, 300);
-          const now = new Date(),
-            hour = now.getHours();
-          const hello =
-            hour >= 5 && hour < 12
-              ? "Good morning"
-              : hour >= 12 && hour < 17
-                ? "Good afternoon"
-                : hour >= 17 && hour < 22
-                  ? "Good evening"
-                  : "Hello, night owl";
-          const md = `${now.getMonth() + 1}-${now.getDate()}`;
-          const wish = FESTIVALS[`${now.getFullYear()}-${md}`] || FESTIVALS[md];
-          if (wish) queue.push([wish, 4000]);
-          queue.push(["Scroll down and I’ll show you around. 👇", 4500]);
-          say(`${hello}! I’m Lakshya’s mini-me. 👋`, 3500);
-        };
-        setTimeout(greet, 800);
+  /* 1. greet after the intro screen has gone */
+  const greet = () => {
+    const intro = document.getElementById("load");
+    if (intro && getComputedStyle(intro).display !== "none") return setTimeout(greet, 300);
+    const now = new Date(), hour = now.getHours();
+    const hello = hour >= 5 && hour < 12 ? "Good morning" : hour >= 12 && hour < 17 ? "Good afternoon" : hour >= 17 && hour < 22 ? "Good evening" : "Hello, night owl";
+    const md = `${now.getMonth() + 1}-${now.getDate()}`;
+    const wish = FESTIVALS[`${now.getFullYear()}-${md}`] || FESTIVALS[md];
+    if (wish) queue.push([wish, 4000]);
+    queue.push(["Scroll down and I’ll show you around. 👇", 4500]);
+    say(`${hello}! I’m Lakshya’s mini-me. 👋`, 3500);
+  };
+  setTimeout(greet, 800);
 
-        /* 2. little tour while scrolling, each line once */
-        const seen = new Set();
-        let wait;
-        addEventListener(
-          "scroll",
-          () => {
-            clearTimeout(wait);
-            wait = setTimeout(() => {
-              const id = Object.keys(TOUR)
-                .reverse()
-                .find((k) => {
-                  const el = document.getElementById(k);
-                  if (!el) return false;
-                  const r = el.getBoundingClientRect();
-                  return (
-                    r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5
-                  );
-                });
-              if (!id || seen.has(id)) return;
-              seen.add(id);
-              queue = [];
-              say(TOUR[id], 4000);
-            }, 350);
-          },
-          { passive: true },
-        );
+  /* 2. little tour while scrolling, each line once */
+  const seen = new Set();
+  let wait;
+  addEventListener("scroll", () => {
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const id = Object.keys(TOUR).reverse().find((k) => {
+        const el = document.getElementById(k);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
+      });
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      queue = [];
+      say(TOUR[id], 4000);
+    }, 350);
+  }, { passive: true });
 
-        /* 3. explain the project that was clicked (buttons and links work as before) */
-        document.addEventListener("click", (e) => {
-          if (e.target.closest("a,button,input,textarea,dialog")) return;
-          const item = e.target.closest(".stack .card, #projects .work");
-          if (!item) return;
-          const name = item.querySelector("h3").textContent;
-          const text =
-            ABOUT[name] ||
-            item.querySelector("p")?.textContent ||
-            "A project of mine. Open the code to see more!";
-          queue = [];
-          say(text, 8000);
-        });
-      })();
-    </script>
-  </body>
+  /* 3. explain the project that was clicked (buttons and links work as before) */
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("a,button,input,textarea,dialog")) return;
+    const item = e.target.closest(".stack .card, #projects .work");
+    if (!item) return;
+    const name = item.querySelector("h3").textContent;
+    const text = ABOUT[name] || item.querySelector("p")?.textContent || "A project of mine. Open the code to see more!";
+    queue = [];
+    say(text, 8000);
+  });
+})();
+</script>
+</body>
 </html>
